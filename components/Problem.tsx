@@ -13,7 +13,7 @@ const Problem: React.FC = () => {
                     if (sectionRef.current) observer.unobserve(sectionRef.current);
                 }
             },
-            { threshold: 0.1 }
+            { rootMargin: '0px 0px 200px 0px', threshold: 0 }
         );
 
         if (sectionRef.current) observer.observe(sectionRef.current);
@@ -56,7 +56,7 @@ const Problem: React.FC = () => {
             <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-blue-600/5 blur-[120px] rounded-full pointer-events-none"></div>
 
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-                <div className={`text-center mb-12 px-4 transition-all duration-1000 transform ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
+                <div className={`text-center mb-12 px-4 transition-all duration-500 transform ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}>
                     <h2 className="section-title text-white mb-6">
                         Niewidoczność w Mapach Google <span className="text-orange-500">kosztuje Cię pieniądze</span>
                     </h2>
@@ -65,16 +65,16 @@ const Problem: React.FC = () => {
                     </p>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-8">
                     {points.map((point, index) => (
                         <div
                             key={index}
-                            className={`bg-slate-800/40 border border-gray-800 p-8 rounded-3xl backdrop-blur-xs transition-all duration-700 transform hover:border-orange-500/50 hover:bg-slate-800/60 hover:-translate-y-1 hover:shadow-2xl hover:shadow-orange-500/10 group flex flex-col h-full
-                ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-20'}
+                            className={`bg-slate-800/40 border border-gray-800 p-6 md:p-8 rounded-3xl backdrop-blur-xs transition-all duration-700 transform hover:border-orange-500/50 hover:bg-slate-800/60 hover:-translate-y-1 hover:shadow-2xl hover:shadow-orange-500/10 group flex flex-col h-full
+                ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}
               `}
-                            style={{ transitionDelay: `${index * 200}ms` }}
+                            style={{ transitionDelay: `${index * 60}ms` }}
                         >
-                            <div className="w-14 h-14 bg-gray-800/50 rounded-2xl flex items-center justify-center mb-8 group-hover:bg-orange-500/10 transition-all duration-300">
+                            <div className="w-12 h-12 md:w-14 md:h-14 bg-gray-800/50 rounded-2xl flex items-center justify-center mb-5 md:mb-8 group-hover:bg-orange-500/10 transition-all duration-300">
                                 <div>
                                     {point.icon}
                                 </div>
@@ -88,7 +88,7 @@ const Problem: React.FC = () => {
                                 {point.description}
                             </p>
 
-                            <div className="mt-auto pt-8 border-t border-gray-800 group-hover:border-orange-500/20 transition-colors">
+                            <div className="mt-auto pt-5 md:pt-8 border-t border-gray-800 group-hover:border-orange-500/20 transition-colors">
                                 <div className="text-4xl font-black text-white mb-2 group-hover:text-orange-500 transition-colors duration-500">
                                     {point.stat}
                                 </div>
@@ -100,7 +100,7 @@ const Problem: React.FC = () => {
                     ))}
                 </div>
 
-                <div className={`mt-12 text-center transition-all duration-1000 delay-500 transform ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
+                <div className={`mt-12 text-center transition-all duration-500 delay-150 transform ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}>
                     <a
                         href="#consultation"
                         className="inline-flex items-center text-orange-500 font-bold text-lg hover:text-orange-400 transition-colors group"

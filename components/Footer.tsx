@@ -2,8 +2,7 @@ import React from 'react';
 import {
     MapPin,
     Mail,
-    Phone,
-    ArrowUpRight
+    Phone
 } from 'lucide-react';
 import { Instagram } from './icons';
 import { openConsentBanner } from './consent';
@@ -109,29 +108,6 @@ const Footer: React.FC<FooterProps> = ({ onOpenPrivacy }) => {
                                 <Instagram size={18} className="text-gray-400 group-hover:text-white" />
                             </a>
                         </div>
-                    </div>
-                </div>
-
-                {/* Bottom CTA Box */}
-                <div className="relative rounded-3xl overflow-hidden mb-6">
-                    <div className="absolute inset-0 bg-slate-800/40 backdrop-blur-xs"></div>
-                    <div className="absolute inset-0 bg-gradient-to-r from-orange-600/10 to-transparent"></div>
-                    <div className="relative px-8 py-4 md:px-10 flex flex-col md:flex-row items-center justify-between gap-6 border border-white/5">
-                        <div className="text-center md:text-left">
-                            <h3 className="text-xl md:text-2xl font-black mb-2 text-white">Gotowy na więcej klientów?</h3>
-                            <p className="text-gray-400 max-w-xl text-sm leading-relaxed">
-                                Umów bezpłatną konsultację i sprawdź, jaki potencjał drzemie w Twojej wizytówce Google.
-                            </p>
-                        </div>
-                        <a
-                            href="https://tally.so/r/nPLK7Q"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="flex items-center gap-2.5 bg-white text-navy px-6 py-3 rounded-xl font-bold hover:bg-orange-600 hover:text-white transition-all shadow-xl whitespace-nowrap group"
-                        >
-                            Umów rozmowę
-                            <ArrowUpRight size={18} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-                        </a>
                     </div>
                 </div>
 

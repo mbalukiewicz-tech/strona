@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState } from 'react';
 import { ChevronDown, ChevronUp, HelpCircle } from 'lucide-react';
 
 interface FAQItemProps {
@@ -20,7 +20,7 @@ const FAQItem: React.FC<FAQItemProps> = ({ question, answer, isOpen, onClick }) 
                 type="button"
                 onClick={onClick}
                 aria-expanded={isOpen}
-                className="w-full flex items-center justify-between p-6 text-left focus:outline-hidden hover:bg-orange-50/30 transition-colors"
+                className="w-full flex items-center justify-between gap-4 p-5 md:p-6 text-left focus:outline-hidden hover:bg-orange-50/30 transition-colors"
             >
                 <div className="flex items-center gap-4">
                     <div className="w-10 h-10 bg-orange-50 text-orange-500 rounded-full flex items-center justify-center shrink-0">
@@ -33,7 +33,7 @@ const FAQItem: React.FC<FAQItemProps> = ({ question, answer, isOpen, onClick }) 
                 </div>
             </button>
             <div
-                className={`px-20 overflow-hidden transition-all duration-300 ease-in-out ${isOpen ? 'max-h-[500px] pb-6 opacity-100' : 'max-h-0 opacity-0'
+                className={`px-6 md:pl-20 md:pr-8 overflow-hidden transition-all duration-300 ease-in-out ${isOpen ? 'max-h-[500px] pb-6 opacity-100' : 'max-h-0 opacity-0'
                     }`}
             >
                 <p className="text-gray-600 text-base leading-relaxed">
@@ -88,28 +88,15 @@ const faqJsonLd = {
 
 const FAQ: React.FC = () => {
     const [activeIndex, setActiveIndex] = useState<number | null>(null);
-    const faqRef = useRef<HTMLDivElement>(null);
 
 
 
-    useEffect(() => {
-        const handleClickOutside = (event: MouseEvent) => {
-            if (faqRef.current && !faqRef.current.contains(event.target as Node)) {
-                setActiveIndex(null);
-            }
-        };
-
-        document.addEventListener('mousedown', handleClickOutside);
-        return () => {
-            document.removeEventListener('mousedown', handleClickOutside);
-        };
-    }, []);
 
     return (
-        <section id="faq" className="py-24 bg-gray-50/50">
+        <section id="faq" className="py-16 md:py-24 bg-gray-50/50">
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
-            <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8" ref={faqRef}>
-                <div className="text-center mb-16">
+            <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div className="text-center mb-10 md:mb-16">
                     <h2 className="section-title text-gray-900">Najczęściej zadawane pytania</h2>
                     <p className="mt-4 text-lg text-gray-600">
                         Znajdź odpowiedzi na pytania, które najczęściej zadają właściciele firm przed rozpoczęciem współpracy.

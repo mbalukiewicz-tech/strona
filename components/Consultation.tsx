@@ -13,7 +13,7 @@ const Consultation: React.FC = () => {
           if (sectionRef.current) observer.unobserve(sectionRef.current);
         }
       },
-      { threshold: 0.1 }
+      { rootMargin: '0px 0px 200px 0px', threshold: 0 }
     );
 
     if (sectionRef.current) observer.observe(sectionRef.current);
@@ -48,7 +48,7 @@ const Consultation: React.FC = () => {
       <div className="absolute inset-0 opacity-[0.03] pointer-events-none" style={{ backgroundImage: 'radial-gradient(circle, #fff 1px, transparent 1px)', backgroundSize: '40px 40px' }}></div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
-        <div className={`transition-all duration-1000 transform ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
+        <div className={`transition-all duration-500 transform ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}>
           <h2 className="section-title mb-4">
             Umów darmową <span className="text-orange-500">konsultację</span>
           </h2>
@@ -62,9 +62,9 @@ const Consultation: React.FC = () => {
             <div
               key={index}
               className={`bg-white/5 backdrop-blur-md p-8 rounded-3xl border border-white/10 transition-all duration-500 transform hover:border-orange-500/30 hover:bg-white/10 hover:-translate-y-1 group
-                ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}
+                ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}
               `}
-              style={{ transitionDelay: `${index * 150}ms` }}
+              style={{ transitionDelay: `${index * 60}ms` }}
             >
               <div className="flex items-center justify-between mb-6">
                 <div className="w-12 h-12 bg-gray-800/50 rounded-2xl flex items-center justify-center group-hover:bg-orange-500/10 transition-colors">
@@ -81,7 +81,7 @@ const Consultation: React.FC = () => {
           ))}
         </div>
 
-        <div className={`transition-all duration-1000 delay-500 transform ${isVisible ? 'opacity-100 scale-100' : 'opacity-0 scale-95'}`}>
+        <div className={`transition-all duration-500 delay-150 transform ${isVisible ? 'opacity-100 scale-100' : 'opacity-0 scale-95'}`}>
           <a
             href="https://tally.so/r/nPLK7Q"
             target="_blank"

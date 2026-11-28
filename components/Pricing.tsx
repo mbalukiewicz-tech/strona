@@ -62,17 +62,17 @@ const Pricing: React.FC = () => {
   return (
     <section className="pt-16 pb-12 lg:pb-20 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-24">
+        <div className="text-center mb-12 md:mb-24">
           <h2 className="section-title text-gray-900">Cennik usług</h2>
           <p className="mt-4 text-lg text-gray-600">Przejrzyste zasady, brak ukrytych kosztów.</p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-8">
+        <div className="flex md:grid md:grid-cols-2 xl:grid-cols-4 gap-4 md:gap-8 overflow-x-auto md:overflow-visible snap-x snap-mandatory -mx-4 px-4 pt-5 pb-4 md:m-0 md:p-0 [scrollbar-width:none]">
           {plans.map((plan, index) => (
             <div
               key={index}
-              className={`relative flex flex-col p-8 bg-white rounded-2xl transition-all duration-300 group ${plan.highlight
-                ? 'border-2 border-orange-500 shadow-2xl xl:scale-105 z-10 order-first xl:order-none mt-4 md:mt-0'
+              className={`relative flex flex-col shrink-0 w-[82%] sm:w-[60%] md:w-auto snap-center p-6 md:p-8 bg-white rounded-2xl transition-all duration-300 group ${plan.highlight
+                ? 'border-2 border-orange-500 shadow-2xl xl:scale-105 z-10 order-first xl:order-none'
                 : 'border border-gray-100 shadow-lg hover:shadow-2xl hover:border-orange-200 hover:-translate-y-1 z-0'
                 }`}
             >
@@ -114,6 +114,7 @@ const Pricing: React.FC = () => {
             </div>
           ))}
         </div>
+        <p className="md:hidden mt-2 text-center text-sm text-gray-500">Przesuń w bok, aby zobaczyć wszystkie pakiety →</p>
       </div>
     </section>
   );
