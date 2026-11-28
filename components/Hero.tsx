@@ -63,7 +63,7 @@ const Hero: React.FC = () => {
 
           {/* Prawa strona - Zdjęcie postaci */}
           <div className="flex-1 relative w-full flex justify-center items-end lg:h-[700px] pointer-events-none">
-            <div className="relative w-full max-w-[800px] flex items-end justify-center -translate-y-16 lg:-translate-y-[9.15rem]">
+            <div className="relative w-full max-w-[800px] flex items-end justify-center lg:-translate-y-[9.15rem]">
 
               {/* Delikatna poświata na dole zamiast pełnego koła (zdjęcie ma białe tło i mix-blend-multiply) */}
               <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[120%] h-[40%] bg-gradient-to-t from-orange-100/80 to-transparent rounded-full -z-10 blur-3xl"></div>
