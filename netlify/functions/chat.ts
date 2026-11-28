@@ -54,16 +54,23 @@ export default async function handler(request: Request): Promise<Response> {
     return json({ error: 'Nieprawidłowe dane' }, 400);
   }
 
-  const webhookUrl = process.env.CHAT_WEBHOOK_URL;
-  if (!webhookUrl) {
+  const webhookUrl = process.env.CHAT_WEBHOOK_URL?.trim();
+  if (!webhookUrl || !URL.canParse(webhookUrl)) {
+    console.error('CHAT_WEBHOOK_URL nie jest ustawiony lub nie jest poprawnym adresem URL');
     return json({ output: 'Asystent jest chwilowo niedostępny. Zadzwoń lub napisz e-mail – odpowiem osobiście.' }, 503);
   }
 
-  const upstream = await fetch(webhookUrl, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ chatInput, sessionId }),
-  });
+  let upstream: Response;
+  try {
+    upstream = await fetch(webhookUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ chatInput, sessionId }),
+    });
+  } catch (error) {
+    console.error('Błąd połączenia z webhookiem n8n', error);
+    return json({ error: 'Błąd asystenta' }, 502);
+  }
 
   if (!upstream.ok) {
     return json({ error: 'Błąd asystenta' }, 502);

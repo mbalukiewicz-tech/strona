@@ -2,10 +2,20 @@ import { defineConfig, loadEnv } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 
-export default defineConfig(({ mode }) => {
-  // CHAT_WEBHOOK_URL czytamy z .env.local (plik nie trafia do gita).
+// Zwraca poprawny adres URL albo null – zła wartość zmiennej nie może zablokować builda.
+function parseUrl(value?: string): URL | null {
+  try {
+    return value ? new URL(value.trim()) : null;
+  } catch {
+    console.warn('[vite] CHAT_WEBHOOK_URL nie jest poprawnym adresem URL – proxy czatu wyłączone.');
+    return null;
+  }
+}
+
+export default defineConfig(({ mode, command }) => {
+  // CHAT_WEBHOOK_URL czytamy z .env.local (plik nie trafia do gita). Proxy potrzebne tylko w trybie dev.
   const env = loadEnv(mode, process.cwd(), '');
-  const webhook = env.CHAT_WEBHOOK_URL ? new URL(env.CHAT_WEBHOOK_URL) : null;
+  const webhook = command === 'serve' ? parseUrl(env.CHAT_WEBHOOK_URL) : null;
 
   return {
     plugins: [react(), tailwindcss()],
