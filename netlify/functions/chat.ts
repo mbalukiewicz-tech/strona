@@ -1,7 +1,10 @@
-// Funkcja serwerowa Vercel: pośredniczy między czatem na stronie a webhookiem n8n.
+// Funkcja Netlify: pośredniczy między czatem na stronie a webhookiem n8n.
 // Dzięki temu adres webhooka nie jest widoczny w kodzie przeglądarki, a zapytania są wstępnie filtrowane.
 // Adres webhooka n8n pochodzi wyłącznie ze zmiennej środowiskowej CHAT_WEBHOOK_URL
-// (Vercel → Settings → Environment Variables; lokalnie plik .env.local). Nie wpisuj go do kodu.
+// (Netlify → Site configuration → Environment variables; lokalnie plik .env.local). Nie wpisuj go do kodu.
+
+// Funkcja odpowiada pod tym samym adresem, którego używa czat na stronie.
+export const config = { path: '/api/chat' };
 
 const MAX_MESSAGE_LENGTH = 1000;
 const RATE_LIMIT = 20; // wiadomości na IP…
@@ -25,8 +28,15 @@ const json = (body: unknown, status = 200) =>
     headers: { 'Content-Type': 'application/json' },
   });
 
-export async function POST(request: Request): Promise<Response> {
-  const ip = request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || 'unknown';
+export default async function handler(request: Request): Promise<Response> {
+  if (request.method !== 'POST') {
+    return json({ error: 'Dozwolona tylko metoda POST' }, 405);
+  }
+
+  const ip =
+    request.headers.get('x-nf-client-connection-ip') ||
+    request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ||
+    'unknown';
   if (isRateLimited(ip)) {
     return json({ output: 'Wysłano zbyt wiele wiadomości. Spróbuj ponownie za kilka minut.' }, 429);
   }

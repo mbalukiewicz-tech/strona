@@ -1,7 +1,7 @@
 # Maciej Balukiewicz – SEO lokalne i Profil Firmy w Google
 
 Strona-wizytówka (one-page) usług optymalizacji Profilu Firmy w Google.
-Hosting: Vercel – https://balukiewicz-wizytowki.vercel.app/
+Hosting: Netlify – https://balukiewicz.netlify.app/
 
 ## Technologie
 
@@ -9,7 +9,7 @@ Hosting: Vercel – https://balukiewicz-wizytowki.vercel.app/
 - Tailwind CSS 4 (kompilowany lokalnie przez `@tailwindcss/vite`) + `tw-animate-css`
 - Font Inter hostowany lokalnie (`@fontsource-variable/inter`) – bez Google Fonts
 - Prerender: `npm run build` wstawia gotowy HTML do `dist/index.html` (lepsze SEO i szybsze pierwsze wyświetlenie)
-- Funkcja serwerowa `api/chat.ts` (Vercel) – pośredniczy w rozmowie z asystentem AI (n8n)
+- Funkcja Netlify `netlify/functions/chat.ts` (adres `/api/chat`) – pośredniczy w rozmowie z asystentem AI (n8n)
 
 ## Uruchomienie
 
@@ -23,7 +23,10 @@ npm run preview    # podgląd zbudowanej wersji
 npm run images     # regeneruje obrazy z assets-src/ do public/
 ```
 
-## Konfiguracja na Vercelu
+## Konfiguracja na Netlify
+
+Ustawienia builda są w `netlify.toml` (`npm run build`, katalog `dist`, Node 22).
+W **Site configuration → Environment variables** ustaw:
 
 | Zmienna            | Opis                                                        |
 | ------------------ | ----------------------------------------------------------- |

@@ -12,7 +12,7 @@ export default defineConfig(({ mode }) => {
     server: {
       port: 3000,
       host: '0.0.0.0',
-      // Lokalnie /api/chat trafia prosto do webhooka n8n (na produkcji obsługuje to funkcja api/chat.ts na Vercelu).
+      // Lokalnie /api/chat trafia prosto do webhooka n8n (na produkcji obsługuje to funkcja netlify/functions/chat.ts na Netlify).
       proxy: webhook
         ? {
             '/api/chat': {
