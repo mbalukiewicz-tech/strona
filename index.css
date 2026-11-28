@@ -1,0 +1,84 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import '@fontsource-variable/inter';
+
+@source not "./dist";
+@source not "./assets-src";
+
+@theme {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  /* Kolory marki: pomarańcz = paleta orange Tailwinda (600 – przyciski, 700 – tła i tekst), granat = ciemne sekcje */
+  --color-navy: #0b1120;
+}
+
+/* Jeden wzór nagłówków sekcji */
+@utility section-title {
+  @apply text-3xl md:text-4xl lg:text-5xl font-black tracking-tight leading-[1.1];
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px; /* wysokość stałej nawigacji */
+    font-size: 15px;
+  }
+
+  /* Zgodność z Tailwind v3: domyślny kolor obramowań i kursor na przyciskach */
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentColor);
+  }
+
+  button:not(:disabled),
+  [role='button']:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+/* Animowana siatka w Hero (components/ui/infinite-grid-integration.tsx) */
+.infinite-grid {
+  --grid: 40px;
+  --mx: -999px;
+  --my: -999px;
+}
+
+.infinite-grid__lines {
+  background-image:
+    linear-gradient(to right, currentColor 1px, transparent 1px),
+    linear-gradient(to bottom, currentColor 1px, transparent 1px);
+  background-size: var(--grid) var(--grid);
+  animation: grid-pan 3s linear infinite;
+}
+
+.infinite-grid__spotlight {
+  mask-image: radial-gradient(400px circle at var(--mx) var(--my), black, transparent);
+}
+
+@keyframes grid-pan {
+  to {
+    background-position: var(--grid) var(--grid);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .infinite-grid__lines {
+    animation: none;
+  }
+}
+
+/* Szanujemy ustawienie systemowe „ogranicz ruch” */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

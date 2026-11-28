@@ -1,0 +1,66 @@
+// Funkcja serwerowa Vercel: pośredniczy między czatem na stronie a webhookiem n8n.
+// Dzięki temu adres webhooka nie jest widoczny w kodzie przeglądarki, a zapytania są wstępnie filtrowane.
+// Adres webhooka n8n pochodzi wyłącznie ze zmiennej środowiskowej CHAT_WEBHOOK_URL
+// (Vercel → Settings → Environment Variables; lokalnie plik .env.local). Nie wpisuj go do kodu.
+
+const MAX_MESSAGE_LENGTH = 1000;
+const RATE_LIMIT = 20; // wiadomości na IP…
+const RATE_WINDOW_MS = 10 * 60 * 1000; // …w ciągu 10 minut
+
+// Prosty limit w pamięci instancji – nie jest globalny, ale odcina oczywiste nadużycia.
+// Twardy limit warto ustawić też po stronie n8n.
+const hits = new Map<string, number[]>();
+
+function isRateLimited(ip: string): boolean {
+  const now = Date.now();
+  const recent = (hits.get(ip) ?? []).filter((t) => now - t < RATE_WINDOW_MS);
+  recent.push(now);
+  hits.set(ip, recent);
+  return recent.length > RATE_LIMIT;
+}
+
+const json = (body: unknown, status = 200) =>
+  new Response(JSON.stringify(body), {
+    status,
+    headers: { 'Content-Type': 'application/json' },
+  });
+
+export async function POST(request: Request): Promise<Response> {
+  const ip = request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || 'unknown';
+  if (isRateLimited(ip)) {
+    return json({ output: 'Wysłano zbyt wiele wiadomości. Spróbuj ponownie za kilka minut.' }, 429);
+  }
+
+  let payload: { chatInput?: unknown; sessionId?: unknown };
+  try {
+    payload = await request.json();
+  } catch {
+    return json({ error: 'Nieprawidłowe dane' }, 400);
+  }
+
+  const chatInput = typeof payload.chatInput === 'string' ? payload.chatInput.trim() : '';
+  const sessionId = typeof payload.sessionId === 'string' ? payload.sessionId.slice(0, 64) : '';
+  if (!chatInput || chatInput.length > MAX_MESSAGE_LENGTH || !sessionId) {
+    return json({ error: 'Nieprawidłowe dane' }, 400);
+  }
+
+  const webhookUrl = process.env.CHAT_WEBHOOK_URL;
+  if (!webhookUrl) {
+    return json({ output: 'Asystent jest chwilowo niedostępny. Zadzwoń lub napisz e-mail – odpowiem osobiście.' }, 503);
+  }
+
+  const upstream = await fetch(webhookUrl, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ chatInput, sessionId }),
+  });
+
+  if (!upstream.ok) {
+    return json({ error: 'Błąd asystenta' }, 502);
+  }
+
+  return new Response(await upstream.text(), {
+    status: 200,
+    headers: { 'Content-Type': upstream.headers.get('Content-Type') ?? 'application/json' },
+  });
+}
